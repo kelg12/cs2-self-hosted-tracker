@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Environment variables & secrets
+.env
+*.pem
+*.key
+
+# Local CS2 config containing secret token (track .example.cfg instead)
+gamestate_integration_pi.cfg
+
+# SQLite databases & Docker volume data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS/Editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
