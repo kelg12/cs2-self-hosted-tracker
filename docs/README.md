@@ -41,14 +41,16 @@ flowchart LR
 
 ```text
 ├── app.py                                  # Flask GSI webhook receiver, match state tracker, and dashboard
-├── Dockerfile                              # Multi-layer python:3.12-slim container build
+├── Dockerfile                              # Lightweight python:3.12-slim container build
 ├── docker-compose.yml                      # Container orchestration attached to external proxy network
 ├── requirements.txt                        # Python dependencies
 ├── .env.example                            # Template for GSI token, SteamID64, and DB path
 ├── gamestate_integration_pi.example.cfg    # Sanitized CS2 Game State Integration config
-├── docs/                                   # Architecture diagrams and operational runbooks
-├── .gitignore                              # Excludes .env, SQLite databases, and local secrets
-└── README.md
+├── docs/
+│   └── TROUBLESHOOTING.md                  # Operational runbook and deployment debugging log
+    └── .gitignore                          # Excludes .env, SQLite databases, and live secrets
+    └── SECURITY.md                         # Zero-trust threat model and vulnerability reporting policy
+    └── README.md                           # Architecture overview and deployment guide
 ```
 
 ---
