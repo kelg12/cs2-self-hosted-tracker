@@ -1,0 +1,15 @@
+services:
+  cs2-tracker:
+    build: .
+    container_name: cs2-tracker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    networks:
+      - npm
+
+networks:
+  npm:
+    external: true
