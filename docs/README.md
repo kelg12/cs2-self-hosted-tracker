@@ -46,9 +46,10 @@ flowchart LR
 ├── requirements.txt                        # Python dependencies
 ├── .env.example                            # Template for GSI token, SteamID64, and DB path
 ├── gamestate_integration_pi.example.cfg    # Sanitized CS2 Game State Integration config
+├── .gitignore                              # Excludes .env, SQLite databases, and live secrets
+├── LICENSE                                 # MIT open-source license
 ├── docs/
 │   └── TROUBLESHOOTING.md                  # Operational runbook and deployment debugging log
-    └── .gitignore                          # Excludes .env, SQLite databases, and live secrets
     └── SECURITY.md                         # Zero-trust threat model and vulnerability reporting policy
     └── README.md                           # Architecture overview and deployment guide
 ```
