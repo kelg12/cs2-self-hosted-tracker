@@ -50,6 +50,7 @@ def save_match(data):
             data["score"],
         ))
 
+# Receive live JSON telemetry from CS2, validate the token, and log stats when a match finishes
 @app.route("/gsi", methods=["POST"])
 def gsi_listener():
     payload = request.get_json(silent=True) or {}
@@ -68,6 +69,7 @@ def gsi_listener():
     match_stats = player.get("match_stats", {})
     phase = map_info.get("phase")
 
+    # Continuously update in-memory stats while a match is active
     if phase in ("live", "warmup", "intermission"):
         current_match.update({
             "map_name": map_info.get("name", "unknown"),
@@ -80,6 +82,7 @@ def gsi_listener():
             "score": match_stats.get("score", 0),
             "saved": False,
         })
+    # Write to SQLite once when the match hits 'gameover'
     elif phase == "gameover" and current_match and not current_match.get("saved"):
         current_match["score_ct"] = map_info.get("team_ct", {}).get("score", current_match["score_ct"])
         current_match["score_t"] = map_info.get("team_t", {}).get("score", current_match["score_t"])
@@ -137,11 +140,12 @@ HTML_TEMPLATE = """
 </html>
 """
 
+# Query aggregate totals and recent matches from SQLite, then render the web dashboard
 @app.route("/")
 def dashboard():
     with sqlite3.connect(DB_PATH) as conn:
         matches = conn.execute("SELECT * FROM matches ORDER BY id DESC LIMIT 50").fetchall()
-        totals = conn.execute("SELECT COUNT(*), COALSECE(SUM(kills),0), COALESCE(SUM(deaths),0), COALESCE(SUM(mvps),0) FROM MATCHES").fetchone()
+        totals = conn.execute("SELECT COUNT(*), COALESCE(SUM(kills),0), COALESCE(SUM(deaths),0), COALESCE(SUM(mvps),0) FROM MATCHES").fetchone()
 
     total_matches, total_kills, total_deaths, total_mvps = totals
     kd = round(total_kills / total_deaths, 2) if total_deaths > 0 else float(total_kills)
@@ -152,6 +156,7 @@ def dashboard():
         summary={"total_matches": total_matches, "kills": total_kills, "mvps": total_mvps, "kd": kd},
     )
 
+# Initialize the database table and start the Flask web server on all network interfaces
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000)
