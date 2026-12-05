@@ -48,10 +48,10 @@ flowchart LR
 ├── gamestate_integration_pi.example.cfg    # Sanitized CS2 Game State Integration config
 ├── .gitignore                              # Excludes .env, SQLite databases, and live secrets
 ├── LICENSE                                 # MIT open-source license
+├── README.md                               # Architecture overview and deployment guide
 ├── docs/
 │   └── TROUBLESHOOTING.md                  # Operational runbook and deployment debugging log
     └── SECURITY.md                         # Zero-trust threat model and vulnerability reporting policy
-    └── README.md                           # Architecture overview and deployment guide
 ```
 
 ---
