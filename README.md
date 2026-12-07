@@ -2,6 +2,8 @@
 
 A containerized, self-hosted telemetry ingestion server and web dashboard running on a Raspberry Pi. It ingests real-time match data from **Counter-Strike 2 (Game State Integration)** over HTTPS webhooks, persists match history in **SQLite**, and restricts access exclusively to authenticated devices on a private **Tailscale** mesh VPN.
 
+![CS2 Telemetry Dashboard Preview](docs/dashboard-populated.PNG)
+
 ---
 
 ## Architecture & Network Topology
